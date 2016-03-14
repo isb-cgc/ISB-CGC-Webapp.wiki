@@ -33,6 +33,7 @@ Below are the environment variables and what they are needed for.
 
 Variable | Description
 ---: | ---
+`MYSQL_ROOT_USER` | Root user. Used during setup of system in scripts
 `MYSQL_ROOT_PASSWORD` | Root Password. Used during setup of system in scripts
 `GCLOUD_PROJECT_ID` | Project ID as defined by Google Cloud. Used during both setup and run of the system
 `DJANGO_SECRET_KEY` | A secret key for Django to use. Used while running

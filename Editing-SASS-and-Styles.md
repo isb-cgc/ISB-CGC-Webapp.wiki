@@ -11,7 +11,7 @@ To run and compile the styles you can
  2. Run `npm i` in the root project directory
  3. Run `gulp` on the command line
 
-<b>Special Note for Windows Users</b>
+<b>Special Note for Windows Users</b><br />
 There are several problems relating to symlinks and path length limits which make running gulp from within Vagrant very difficult. It's easier to use a Windows-installed NodeJS to work with the styles. To do this:
   1. Install NodeJS for Windows.
   2. Open the NodeJS command prompt as your current user (don't run as administrator)

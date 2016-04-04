@@ -11,4 +11,13 @@ To run and compile the styles you can
  2. Run `npm i` in the root project directory
  3. Run `gulp` on the command line
 
-It will watch for changes in the `blink_sass` folder and recompile as necessary. Note that at the moment this is not hooked into vagrant automatically, but can be very simply in the `shell/vagrant-start-server.sh` file.
+<b>Special Note for Windows Users</b>
+There are several problems relating to symlinks and path length limits which make running gulp from within Vagrant very difficult. It's easier to use a Windows-installed NodeJS to work with the styles. To do this:
+  1. Install NodeJS for Windows.
+  2. Open the NodeJS command prompt as your current user (don't run as administrator)
+  3. Install gulp globally by running `npm install gulp -g` on the command line.
+  4. Change directories to the project directory.
+  5. Run `npm i` on the command line.
+  6. Run `gulp` on the command line. If this still gives you an error relating to missing packages, try installing each dependency (listed in package.json) separately with `npm install <package name>` from the command line.
+
+Gulp will watch for changes in the `blink_sass` folder and recompile as necessary. Note that at the moment this is not hooked into vagrant automatically, but can be very simply in the `shell/vagrant-start-server.sh` file.

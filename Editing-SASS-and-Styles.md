@@ -13,7 +13,7 @@ To run and compile the styles you can
 
 <b>Special Note for Windows Users</b><br />
 There are several problems relating to symlinks and path length limits which make running gulp from within Vagrant difficult on a Windows machine. It's easier to use a Windows-installed NodeJS to run gulp from outside of Vagrant. To do this:
-  1. Install NodeJS for Windows.
+  1. Install [NodeJS](https://nodejs.org/) for Windows.
   2. Open the NodeJS command prompt as your current user (don't run as administrator)
   3. Install gulp globally by running `npm install gulp -g` on the command line.
   4. Change directories to the project directory.

@@ -92,3 +92,5 @@ File | Description
 ## Working in PyCharm With Shared Repositories
 
 This project depends on both [ISB-CGC-Common](https://github.com/isb-cgc/ISB-CGC-Common) and [ISB-CGC-API](https://github.com/isb-cgc/ISB-CGC-API). These projects should be cloned next to the ISB-CGC-Webapp repository. In the Vagrant file, these directories will be mapped to directories inside the ISB-CGC-Webapp directory. 
+
+In PyCharm, you will also need to add those cloned repositories as source folders for this project.

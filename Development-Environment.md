@@ -14,7 +14,7 @@ The following scripts are run when a VM is being spun up
 
 Script | Description | Runs on Vagrant | Runs on CircleCI
 ---: | --- | :---: | :---:
-`install-deps.sh` | Installs dependencies through `apt-get`, `pip` and `gem`. Also installs GAE and Google Cloud SDK |  :ballot_box_with_check: | :ballot_box_with_check: 
+`install-deps.sh` | Git Clones ISB-CGC-Common and ISB-CGC-API into working directory. Installs dependencies through `apt-get`, `pip` and `gem`. Also installs GAE and Google Cloud SDK |  :ballot_box_with_check: | :ballot_box_with_check: 
 `create-database.sh` | Sets up the MySQL root user, password and database | :ballot_box_with_check: | :x:
 `database-setup.sh` | Run migrations, fills tables with any necessary data, sets up Social App login | :ballot_box_with_check: | :ballot_box_with_check: 
 `vagrant-server-start.sh` | Starts SASS compiler for development | :ballot_box_with_check: | :x:

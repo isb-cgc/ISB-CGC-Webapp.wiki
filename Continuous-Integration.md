@@ -28,3 +28,8 @@ Filename | Description
 `staging-ssl/client-cert.pem` | The DB Servers SSL Client Cert should be placed in a `staging-ssl/` folder
 `staging-ssl/client-key.pem` | The DB Servers SSL Client Key should be placed in a `staging-ssl/` folder
 `staging-ssl/server-ca.pem` | The DB Servers SSL Server CA should be placed in a `staging-ssl/` folder
+
+### How deployment happens
+
+- All code pushes to a branch will trigger a build.
+- CircleCI will run what is in the circle.yaml file. Only certain branches will actually trigger a deployment. 

@@ -16,7 +16,7 @@ Once you have that installed, you can create a new freestyle project (New Item >
  3. Set it up to pull down the git repository [User Data Processing](https://github.com/isb-cgc/User-Data-Processor)
  4. Allow triggering builds remotely
  5. For the build steps, run the User Data Processing on the config.json file (e.g. `python user-data-processor.py config.json`)
- 6. For the post-build actions, add a Flexible Publish step.
+ 6. For the post-build actions, add a Flexible Publish step. (You will need to select Any Build Step in the Jenkins configuration screen under Flexible Publish.)
     - Add a conditional step to run when the build is successful that does a shell command to `curl $SUCCESS_POST_URL`
     - Similarly, add a conditional step to run when the build failed that does `curl $FAILURE_POST_URL`
 

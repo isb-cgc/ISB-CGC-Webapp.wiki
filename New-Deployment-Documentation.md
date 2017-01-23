@@ -14,12 +14,12 @@ New deployments will get their static files from a Public Read-Only Google Cloud
     - All URLs below may also require the https:// versions
     - Javascript Origins should include
       - http://localhost:8080
-      - https://<your-app-id>.appspot.com/
+      - https://\<your-app-id\>.appspot.com/
     - Redirect URIs
       - http://localhost:8080
       - http://localhost:8080/google/login/callback/
-      - http://<your-app-id>.appspot.com/
-      - http://<your-app-id>.appspot.com/google/login/callback/
+      - http://\<your-app-id\>.appspot.com/
+      - http://\<your-app-id\>.appspot.com/google/login/callback/
     - Once created, you should download the JSON file and place it in the root of your code directory and should be pulled down for deployments.
   - Service Account
     - Select P12 key. Once created, it should automatically download a .p12 file. You will need to convert this into a .pem key and place it in the root of your code directory.
@@ -34,8 +34,8 @@ New deployments will get their static files from a Public Read-Only Google Cloud
   - Run add_site_ids.py with proper connections to CloudSQL instance.
   - Run add_alldata_cohort.py with proper connections to CloudSQL instance
   - Connect to the CloudSQL database and do the following:
-    - INSERT INTO socialaccount_socialapp (provider, name, client_id, secret) VALUES ('google', 'Google', <Web-Client-ID>, <Web Client Secret>)
-    - INSERT INTO socialaccount_socialapp_sites (socialapp_id, site_id) VALUES <Whatever combination of the newly created Social App Id and the Site Ids that were inserted>
+    - INSERT INTO socialaccount_socialapp (provider, name, client_id, secret) VALUES ('google', 'Google', \<Web-Client-ID\>, \<Web Client Secret\>)
+    - INSERT INTO socialaccount_socialapp_sites (socialapp_id, site_id) VALUES \<Whatever combination of the newly created Social App Id and the Site Ids that were inserted\>
 4. Follow documentation on how to setup the CircleCI environments. 
 
   

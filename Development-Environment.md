@@ -37,8 +37,9 @@ Variable | Description
 `MYSQL_ROOT_PASSWORD` | Root Password. Used during setup of system in scripts
 `GCLOUD_PROJECT_ID` | Project ID as defined by Google Cloud. Used during both setup and run of the system
 `DJANGO_SECRET_KEY` | A secret key for Django to use. Used while running
-`BASE_URL` | Base URL for the system
-`API_URL` | API URL for the system
+`BASE_URL` | Base URL for the deployed Web Application, eg. http://localhost:8080 or https://isb-cgc.appspot.com
+`BIGQUERY_COHORT_TABLE_ID` | BigQuery table for storing cohorts. For Developer Environments this will be a personal table under the `dev_deployment_cohorts` dataset. Each deployed tier has its own table.
+`API_URL` | API URL for the system, if being used, eg. https://api-dot-isb-cgc.appspot.com
 `DATABASE_HOST` | IP or Hostname for the Database
 `DATABASE_NAME` | Name of the database to store data
 `DATABASE_USER` | User to use to login to the database
@@ -46,25 +47,33 @@ Variable | Description
 `SUPERUSER_PASSWORD` | Default password for the superuser. Only used for setup
 `GOOGLE_CLIENT_ID` | Google Cloud Credentials Client ID
 `GOOGLE_CLIENT_SECRET` | Google Cloud Credentials Client Secret
+`GOOGLE_APPLICATION_CREDENTIALS` | Filepath location of the privatekey.json file
+`SERVICE_ACCOUNT_BLACKLIST_PATH` | List of ISB-CGC Service Accounts, JSON file
+`GOOGLE_ORG_WHITELIST_PATH` | List of Google Organizations allowed as parents of GCP Projects, JSON file
+`MANAGED_SERVICE_ACCOUNTS_PATH` | List of Service Accounts which are Google Managed, JSON file
+`CAMIC_VIEWER` | URL to the caMicroscope Viewer Proxy
+`IMG_THUMBS_URL` | URL to the caMicroscope thumbnails directory
 
 ### Deployed Environment Variables
 
 Variable | Description
 ---: | ---
-`GOOGLE_APPLICATION_CREDENTIALS` | Filepath location of the privatekey.json file
-`DB_SSL_CA` | Filepath location of the database server's `server-ca.pem` file
-`DB_SSL_CERT` | Filepath location of the database server's `client-cert.pem` file
-`DB_SSL_KEY` | Filepath location of the database server's `client-key.pem` file
+`DATASET_CONFIGURATION_PATH` | List of Datasets and the locations of their whitelists and logs, JSON file
+
+### Developer Environment Variables
+
+Variable | Description
+---: | ---
+`IS_DEV` | Flag identifying the environment as a developer environment and not a cloud-deployed system.
+`DEBUG_TOOLBAR` | Flag indicating if the Django Debug Toolbar should be installed. Only valid for developer environments.
+
 
 ### Other Environment Variables
 
 Variable | Description | Default
 ---: | --- | ---
 `BIGQUERY_PROJECT_ID` | Project ID for the Google Big Query data | `GCLOUD_PROJECT_ID`
-`BASE_URL` | Base URL for the cloud project. | http://isb-cgc.appspot.com/
-`API_URL` | API URL for the cloud project. | https://api-dot-isb-cgc.appspot.com/
-`COHORT_DATASET_ID` | BigQuery dataset for storing cohorts | cohort_dataset
-`BIGQUERY_COHORT_TABLE_ID` | BigQuery table for storing cohorts. For projects with multiple developers, set up a BQ table for each developer <br> *Note: We need to pull BQ tables into local environments to deprecate this* | developer_cohorts
+`COHORT_DATASET_ID` | BigQuery dataset for storing cohorts | cloud_deployment_cohorts
 `SUPERUSER_USERNAME` | Username of the superuser | isb
 `SUPERUSER_PASSWORD` | Password of the superuser | --
 `DATABASE_ENGINE` | Engine to use for the DB connection | django.db.backends.mysql

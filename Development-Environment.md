@@ -38,7 +38,8 @@ Variable | Description
 `GCLOUD_PROJECT_ID` | Project ID as defined by Google Cloud. Used during both setup and run of the system
 `DJANGO_SECRET_KEY` | A secret key for Django to use. Used while running
 `BASE_URL` | Base URL for the deployed Web Application, eg. http://localhost:8080 or https://isb-cgc.appspot.com
-`BIGQUERY_COHORT_TABLE_ID` | BigQuery table for storing cohorts. For Developer Environments this will be a personal table under the `dev_deployment_cohorts` dataset. Each deployed tier has its own table.
+`COHORT_DATASET_ID` | BigQuery dataset for storing cohorts. For the Developer Environments this is `dev_deployment_cohorts`. Each tier has its own dataset for the deployment cohort dataset.
+`BIGQUERY_COHORT_TABLE_ID` | BigQuery table for storing cohorts. For Developer Environments this will be a personal table under the `dev_deployment_cohorts` dataset. Each deployed tier has its own table within its BQ cohort dataset.
 `API_URL` | API URL for the system, if being used, eg. https://api-dot-isb-cgc.appspot.com
 `DATABASE_HOST` | IP or Hostname for the Database
 `DATABASE_NAME` | Name of the database to store data
@@ -73,7 +74,6 @@ Variable | Description
 Variable | Description | Default
 ---: | --- | ---
 `BIGQUERY_PROJECT_ID` | Project ID for the Google Big Query data | `GCLOUD_PROJECT_ID`
-`COHORT_DATASET_ID` | BigQuery dataset for storing cohorts | cloud_deployment_cohorts
 `SUPERUSER_USERNAME` | Username of the superuser | isb
 `SUPERUSER_PASSWORD` | Password of the superuser | --
 `DATABASE_ENGINE` | Engine to use for the DB connection | django.db.backends.mysql
